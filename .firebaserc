@@ -2,5 +2,15 @@
   "projects": {
     "default": "prestacampus-850e1"
   },
-  "targets": {}
+  "targets": {
+    "prestacampus-850e1": {
+      "hosting": {
+        "final": [
+          "prestacampus-final",
+          "prestacampus-final-web"
+        ]
+      }
+    }
+  },
+  "etags": {}
 }
