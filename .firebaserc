@@ -6,8 +6,7 @@
     "prestacampus-850e1": {
       "hosting": {
         "final": [
-          "prestacampus-final",
-          "prestacampus-final-web"
+          "prestacampus-final"
         ]
       }
     }
