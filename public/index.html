@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#122f4e" />
+    <meta
+      name="description"
+      content="PrestaCampus: préstamos e inspecciones de equipos escolares."
+    />
+    <title>PrestaCampus · Equipos que siguen aprendiendo</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/config.js"></script>
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div id="app"><p class="initial-loading">Cargando PrestaCampus…</p></div>
+    <div
+      id="notice"
+      class="notice"
+      role="status"
+      aria-live="polite"
+      hidden
+    ></div>
+    <dialog id="confirm-dialog" aria-labelledby="confirm-title">
+      <form method="dialog">
+        <span class="eyebrow">CONFIRMAR ACCIÓN</span>
+        <h2 id="confirm-title">¿Continuar?</h2>
+        <p id="confirm-description"></p>
+        <div class="form-actions">
+          <button value="cancel" class="button secondary">Cancelar</button
+          ><button value="confirm" class="button danger">Eliminar</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

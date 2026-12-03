@@ -1,0 +1,18 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.firebase/
+firebase-debug.log
+*.log
+coverage/
+output/
+.playwright-cli/
+2do avance/
+docs/capturas/
+*.pem
+*.key
+*.pfx
+*.p12
+.npmrc
+/docs/
