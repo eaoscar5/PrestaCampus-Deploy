@@ -110,23 +110,37 @@ function dateLabel(value, time = false) {
   }).format(d);
 }
 async function api(path, method = "GET", body) {
+  const needsCsrf = !["GET", "HEAD", "OPTIONS"].includes(method.toUpperCase());
   const response = await fetch(apiBaseUrl + "/api" + path, {
     method,
     credentials: "include",
     headers: {
       ...(body ? { "Content-Type": "application/json" } : {}),
-      "X-CSRF-Token": session.csrf,
+      ...(needsCsrf && session.csrf ? { "X-CSRF-Token": session.csrf } : {}),
     },
     ...(body ? { body: JSON.stringify(body) } : {}),
   });
-  const result = response.status === 204 ? null : await response.json();
+  let result = null;
+  if (response.status !== 204) {
+    const raw = await response.text();
+    try {
+      result = raw ? JSON.parse(raw) : null;
+    } catch {
+      result = null;
+    }
+  }
   if (!response.ok) {
     if (response.status === 401 && path !== "/login") {
       session.user = null;
       location.hash = "login";
     }
-    throw new Error(result.error || "No se pudo completar la solicitud.");
+    throw new Error(
+      result?.error ||
+        `No se pudo completar la solicitud (HTTP ${response.status}).`,
+    );
   }
+  if (response.status !== 204 && !result)
+    throw new Error("Respuesta inválida del servidor.");
   return result;
 }
 function notify(message, error = false) {
@@ -475,8 +489,8 @@ document.addEventListener("submit", async (event) => {
     if (form.id === "login-form") {
       const result = await api("/login", "POST", fields);
       session = { ...session, ...result };
-      location.hash = "equipos";
-      await showView();
+      if (location.hash === "#equipos") await showView();
+      else location.hash = "equipos";
       return;
     }
     if (form.id === "availability-filter" || form.id === "history-filter") {
